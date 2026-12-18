@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101827">
+<title>Student submission · DoubtDrop</title><link rel="stylesheet" href="classroom.css"><link rel="stylesheet" href="student.css">
+</head>
+<body>
+<main class="student">
+  <header class="studentTop">
+    <a class="brand" href="index.html"><span class="mark">D</span><span><b>DoubtDrop</b><small>Student submission</small></span></a>
+    <div class="topActions"><span id="status" class="status" data-state="ready">Starting…</span><button id="disconnect" class="secondary" disabled title="Disconnect but keep this page’s draft images and sent history">Disconnect</button><button id="endSession" class="danger">End & clear</button></div>
+  </header>
+
+  <section class="card join">
+    <label for="teacherId">TEACHER'S CLASSROOM ID</label>
+    <div class="row"><input id="teacherId" placeholder="Paste the teacher's ID"><button id="connect" class="primary">Join</button></div>
+    <p>Open your teacher's classroom link or paste the classroom ID. The connection indicator changes if the teacher disconnects or the network drops.</p>
+  </section>
+
+  <section class="card invite">
+    <h2>Or invite your teacher to your room</h2>
+    <p class="sub">Generate a student link and send it to your teacher. They can open their teacher board and connect to you.</p>
+    <div class="row"><input id="teacherInvite" readonly placeholder="Your student invitation link is being prepared"><button id="makeInvite" class="secondary">Generate link</button><button id="retryPeer" class="secondary" hidden>Retry connection</button><button id="copyInvite" class="primary" disabled>Copy</button></div>
+    <p class="privacy">Keep this tab open during the live session. The teacher cannot receive images after this page is closed.</p>
+  </section>
+
+  <section class="card submit">
+    <div class="sectionTitle"><div><h1>Your doubts</h1><p class="sub">Choose multiple images or import a ZIP. Select any thumbnail to crop it, then submit the whole batch.</p></div><span class="countPill"><b id="draftCount">0</b> queued</span></div>
+    <div class="pickers">
+      <label class="picker">＋ Choose image(s)<input id="files" type="file" accept="image/*" multiple></label>
+      <label class="picker zipPicker">＋ Import ZIP<input id="zipFile" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
+    </div>
+
+    <div id="draftGrid" class="imageGrid" aria-label="Selected images to submit"></div>
+    <div id="editor" class="editor hidden">
+      <div class="edithead"><div><b id="fileName">Edit question</b><span>Select an image above to switch between doubts.</span></div><span>Drag on the image to crop</span></div>
+      <div class="cropbox"><canvas id="canvas"></canvas></div>
+      <div class="editactions"><button id="resetCrop" class="secondary">Reset selection</button><button id="applyCrop" class="primary">Apply crop to this image</button></div>
+    </div>
+
+    <div class="bottom"><input id="studentName" maxlength="40" placeholder="Your name (optional)"><button id="send" class="primary" disabled>Submit all questions <span id="sendCount"></span></button></div>
+    <p class="privacy">Submission is direct browser-to-browser over WebRTC. The website does not store your images. Only submitted image bytes go to the connected teacher. Direct WebRTC is required: this build disables TURN relays and will fail rather than send images through a relay if a direct connection cannot be made.</p>
+  </section>
+
+  <section class="card history">
+    <div class="sectionTitle"><div><h2>Submitted this session</h2><p class="sub">A local session history so you can check what the teacher received. It is cleared when you end the session or close this tab.</p></div><span class="countPill"><b id="historyCount">0</b> sent</span></div>
+    <div id="historyGrid" class="imageGrid historyGrid"></div>
+    <div class="historyDetail"><img id="historyPreview" class="hidden" alt="Previously submitted question"><p id="historyCaption">Your confirmed submissions will appear here.</p></div>
+  </section>
+
+  <aside class="privacyNote"><b>Privacy and connection:</b> DoubtDrop keeps image data in this page's temporary memory and does not write it to local storage or an application database. To deliver a question, its image bytes must leave your device and reach the teacher's device. Connection setup uses a public PeerJS signalling service, which can see connection metadata such as peer IDs and network addresses. Do not submit sensitive documents unless you are comfortable sharing them with that teacher.</aside>
+</main>
+<script src="vendor/peerjs.min.js"></script><script src="student.js"></script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101827">
+<title>Teacher board · DoubtDrop</title><link rel="stylesheet" href="classroom.css"><link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+<main class="teacher">
+  <header class="top">
+    <a class="brand" href="index.html"><span class="mark">D</span><span><b>DoubtDrop</b><small>Teacher board</small></span></a>
+    <div class="topActions"><span id="status" class="status" data-state="ready">Starting…</span><button id="endSession" class="danger">End & clear</button></div>
+  </header>
+  <section class="join card">
+    <div><label id="idLabel">CLASSROOM ID</label><code id="teacherId">Generating…</code></div>
+    <button id="copyId" class="secondary" disabled>Copy ID</button><button id="retryPeer" class="secondary" hidden>Retry connection</button>
+    <div class="joinlink"><label id="linkLabel">STUDENT LINK</label><input id="studentLink" readonly><button id="copyLink" class="secondary" disabled>Copy link</button></div>
+    <p>Share the link through Zoom, Meet, Teams, WhatsApp or email. Keep this tab open for the live session. If a student closes their browser, their connection is marked disconnected.</p>
+  </section>
+  <aside class="privacyNote"><b>Privacy:</b> image content travels directly to the connected browser over WebRTC. TURN relays are disabled, so an image is not routed through a relay; if direct connectivity fails, the transfer stops. The public PeerJS signalling service and STUN provider can still see peer IDs and network connection metadata.</aside>
+  <section class="workspace">
+    <aside class="queue card">
+      <div class="sectionhead"><div><label>INCOMING QUESTIONS</label><h2>Question queue <span id="count">0</span></h2></div><button id="clear" class="iconbtn" title="Clear queue">⌫</button></div>
+      <div id="items" class="items"><p class="empty">Waiting for students to submit questions…</p></div>
+      <div class="queuefoot"><button id="pip" class="primary" disabled>▣ Open floating viewer</button><span class="footnote">PiP shows one fitted image at a time. Copy image writes to your OS clipboard.</span></div>
+    </aside>
+    <section class="preview card">
+      <div class="sectionhead"><div><label>SELECTED QUESTION</label><h2 id="questionTitle">No question selected</h2></div><div class="nav"><button id="prev" class="iconbtn" title="Previous" disabled>←</button><button id="next" class="iconbtn" title="Next" disabled>→</button></div></div>
+      <div class="stage" id="stage"><p class="empty">New questions will appear here.</p></div>
+      <div class="toolbar"><button id="zoomOut" class="iconbtn" disabled>−</button><button id="zoomIn" class="iconbtn" disabled>＋</button><button id="fit" class="secondary" disabled>Fit</button><button id="copyImage" class="secondary" disabled>Copy image</button><span id="position">—</span></div>
+      <p class="tip">The floating viewer uses a full-window image with previous/next and zoom controls at the bottom. Click it once to open; browsers do not permit forced PiP on page load.</p>
+    </section>
+  </section>
+  <footer>Direct WebRTC image delivery only · no TURN relay or application-side image storage. Copy image writes to the operating-system clipboard, which this app cannot reliably clear.</footer>
+</main>
+<script src="vendor/peerjs.min.js"></script><script src="teacher.js?v=4"></script>
+</body></html>
